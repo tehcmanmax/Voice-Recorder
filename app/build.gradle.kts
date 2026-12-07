@@ -23,8 +23,8 @@ fun hasSigningVars(): Boolean {
 }
 
 base {
-    val versionCode = project.property("VERSION_CODE").toString().toInt()
-    archivesName = "voicerecorder-$versionCode"
+    val versionName = project.property("VERSION_NAME").toString()
+    archivesName = "voice-recorder-fork-$versionName"
 }
 
 android {
@@ -37,6 +37,7 @@ android {
         versionName = project.property("VERSION_NAME").toString()
         versionCode = project.property("VERSION_CODE").toString().toInt()
         vectorDrawables.useSupportLibrary = true
+        manifestPlaceholders["forkAppId"] = project.property("APP_ID").toString()
     }
 
     signingConfigs {
@@ -112,7 +113,7 @@ android {
         )
     }
 
-    namespace = project.property("APP_ID").toString()
+    namespace = project.property("NAMESPACE").toString()
 
     lint {
         checkReleaseBuilds = false

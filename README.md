@@ -1,4 +1,23 @@
-# Fossify Voice Recorder
+# Fossify Voice Recorder (Personal Fork)
+
+> **Side-by-side personal fork** of [FossifyOrg/Voice-Recorder](https://github.com/FossifyOrg/Voice-Recorder) adding an opt-in **Resume recording automatically after switching back to this profile** toggle (under **Settings → Recording**, disabled by default) for multi-user Android / GrapheneOS setups.
+>
+> - **Package ID:** `org.fossify.voicerecorder.fork` (coexists alongside official `org.fossify.voicerecorder` with no package or provider conflicts)
+> - **Launcher name:** `Voice Recorder (Fork)`
+> - **Signing certificate SHA-256:** `A9:03:D8:91:20:40:02:D1:98:91:F7:0D:2C:B4:2C:94:4B:BC:63:B5:A9:4C:DF:76:12:02:60:5E:91:71:37:D9`
+> - **Upstream tracking:** [Issue #481](https://github.com/FossifyOrg/Voice-Recorder/issues/481) · [PR #480](https://github.com/FossifyOrg/Voice-Recorder/pull/480) (clean upstream branch kept on `feature/auto-record-on-profile-switch`)
+>
+> ### Install & auto-update with Obtainium
+> - **[Add to Obtainium (one-tap import)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.fossify.voicerecorder.fork%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ftehcmanmax%2FVoice-Recorder%22%2C%22author%22%3A%22tehcmanmax%22%2C%22name%22%3A%22Voice%20Recorder%20%28Fork%29%22%7D)**
+> - Or paste `https://github.com/tehcmanmax/Voice-Recorder` in Obtainium → **Add App**, or import [`obtainium.json`](obtainium.json).
+> - Bare deep link: `obtainium://app/%7B%22id%22%3A%22org.fossify.voicerecorder.fork%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ftehcmanmax%2FVoice-Recorder%22%2C%22author%22%3A%22tehcmanmax%22%2C%22name%22%3A%22Voice%20Recorder%20%28Fork%29%22%7D`
+>
+> ### Cutting a new release
+> Bump `VERSION_NAME` (e.g. `1.7.5-fork.2`) and `VERSION_CODE` in `gradle.properties`, commit, then push a matching `*-fork.*` tag (or trigger the **Fork Release (Obtainium)** workflow manually).
+
+---
+
+## Fossify Voice Recorder
 
 <img alt="Logo" src="graphics/icon.webp" width="120" />
 
