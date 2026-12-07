@@ -2,6 +2,11 @@
 <resources>
     <string name="app_launcher_name">Voice Recorder</string>
     <string name="confirm_recording_folder">You must confirm the folder where you want to save your recordings. Please press "OK" to continue.</string>
+    <string name="allow_access_to_top_level_folder">To save recordings in %1$s, Android needs access to its top-level folder %2$s. On the next screen, tap \"Use this folder\" and then \"Allow\".</string>
+    <string name="wrong_folder_selected">Access to %s was not granted. Please try again and select exactly that folder.</string>
+    <string name="choose_folder_on_device_storage">Please choose a folder on the device storage or SD card</string>
+    <string name="choose_folder_outside_download">Folders inside Download can\'t be used. Please choose another folder, e.g. Music or Documents.</string>
+    <string name="cannot_create_recording_file">Could not create the recording file. Please choose the folder again in Settings.</string>
     <string name="move_recordings">Move recordings</string>
     <string name="move_recordings_to_new_folder_desc">You have existing recordings. Do you want to move them to your new folder?</string>
     <string name="recording_saved">Recording saved</string>

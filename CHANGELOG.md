@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Added one-tap "Send to T3 Code" share button on recordings, multi-select action bar (up to 8 recordings), and post-recording notification action (with a Settings toggle)
 - Added option to resume recording automatically after switching back to a user profile
+### Fixed
+- Fixed choosing the recordings folder on Android 11+ (e.g. GrapheneOS) by using the system folder picker
+- Added missing German translations
 
 ## [1.7.5] - 2026-11-18
 ### Changed

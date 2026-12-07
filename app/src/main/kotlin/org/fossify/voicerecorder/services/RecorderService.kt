@@ -18,7 +18,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import org.fossify.commons.extensions.createDocumentUriUsingFirstParentTreeUri
-import org.fossify.commons.extensions.createSAFFileSdk30
 import org.fossify.commons.extensions.getDocumentFile
 import org.fossify.commons.extensions.getFilenameFromPath
 import org.fossify.commons.extensions.getLaunchIntent
@@ -33,6 +32,7 @@ import org.fossify.voicerecorder.BuildConfig
 import org.fossify.voicerecorder.R
 import org.fossify.voicerecorder.activities.SplashActivity
 import org.fossify.voicerecorder.extensions.config
+import org.fossify.voicerecorder.extensions.createDocumentFile
 import org.fossify.voicerecorder.extensions.getFormattedFilename
 import org.fossify.voicerecorder.extensions.updateWidgets
 import org.fossify.voicerecorder.helpers.CANCEL_RECORDING
@@ -149,8 +149,8 @@ class RecorderService : Service() {
             }
 
             if (isRPlus()) {
-                val fileUri = createDocumentUriUsingFirstParentTreeUri(recordingPath)
-                createSAFFileSdk30(recordingPath)
+                val fileUri = createDocumentFile(recordingPath)
+                check(fileUri != null) { getString(R.string.cannot_create_recording_file) }
                 resultUri = fileUri
                 contentResolver.openFileDescriptor(fileUri, "w")!!
                     .use { recorder?.setOutputFile(it) }
@@ -288,7 +288,8 @@ class RecorderService : Service() {
         recorder = null
         if (hasActiveRecording && recordingPath.isNotEmpty()) {
             if (isRPlus()) {
-                val recordingUri = createDocumentUriUsingFirstParentTreeUri(recordingPath)
+                val recordingUri =
+                    resultUri ?: createDocumentUriUsingFirstParentTreeUri(recordingPath)
                 DocumentsContract.deleteDocument(contentResolver, recordingUri)
             } else {
                 File(recordingPath).delete()

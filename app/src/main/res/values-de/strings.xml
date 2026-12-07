@@ -36,4 +36,16 @@
     <string name="microphone_mode">Mikrofonmodus</string>
     <string name="filename_pattern">Dateinamenmuster</string>
     <string name="filename_pattern_must_contain_all">Muss alle Platzhalter für eindeutige Dateinamen enthalten (%Y, %M, %D, %h, %m, %s)</string>
+    <string name="allow_access_to_top_level_folder">Um Aufnahmen in %1$s zu speichern, benötigt Android Zugriff auf den übergeordneten Ordner %2$s. Tippe auf dem nächsten Bildschirm auf „Diesen Ordner verwenden“ und dann auf „Zulassen“.</string>
+    <string name="wrong_folder_selected">Der Zugriff auf %s wurde nicht erteilt. Bitte versuche es erneut und wähle genau diesen Ordner aus.</string>
+    <string name="choose_folder_on_device_storage">Bitte wähle einen Ordner im Gerätespeicher oder auf der SD-Karte</string>
+    <string name="choose_folder_outside_download">Ordner innerhalb von „Download“ können nicht verwendet werden. Bitte wähle einen anderen Ordner, z. B. „Music“ oder „Documents“.</string>
+    <string name="cannot_create_recording_file">Die Aufnahmedatei konnte nicht erstellt werden. Bitte wähle den Ordner in den Einstellungen erneut aus.</string>
+    <string name="recording_saved">Aufnahme gespeichert</string>
+    <string name="send_to_t3_code">An T3 Code senden</string>
+    <string name="t3_code_not_installed_fallback">T3 Code ist in diesem Profil nicht installiert; das Teilen-Menü wird geöffnet</string>
+    <string name="t3_code_max_attachments">T3 Code akzeptiert bis zu %d Aufnahmen auf einmal</string>
+    <string name="t3_code_saved_channel">Gespeicherte Aufnahmen</string>
+    <string name="resume_after_profile_switch">Aufnahme automatisch fortsetzen, wenn du zu diesem Profil zurückwechselst</string>
+    <string name="show_saved_notification">Nach dem Speichern eine Benachrichtigung mit „An T3 Code senden“ anzeigen</string>
 </resources>

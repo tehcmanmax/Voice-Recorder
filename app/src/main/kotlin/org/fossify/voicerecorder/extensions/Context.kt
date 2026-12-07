@@ -14,14 +14,13 @@ import android.provider.DocumentsContract
 import androidx.core.graphics.createBitmap
 import androidx.documentfile.provider.DocumentFile
 import org.fossify.commons.extensions.createFirstParentTreeUri
-import org.fossify.commons.extensions.createSAFDirectorySdk30
 import org.fossify.commons.extensions.getDocumentSdk30
-import org.fossify.commons.extensions.getDoesFilePathExistSdk30
+import org.fossify.commons.extensions.getFirstParentLevel
+import org.fossify.commons.extensions.getFirstParentPath
 import org.fossify.commons.extensions.getDuration
 import org.fossify.commons.extensions.getFilenameFromPath
 import org.fossify.commons.extensions.getMimeType
 import org.fossify.commons.extensions.getParentPath
-import org.fossify.commons.extensions.getSAFDocumentId
 import org.fossify.commons.extensions.internalStoragePath
 import org.fossify.commons.extensions.isAudioFast
 import org.fossify.commons.helpers.isQPlus
@@ -217,24 +216,36 @@ private fun Context.getDurationFromUri(uri: Uri): Long {
     }
 }
 
+/**
+ * Returns the folder at [dirPath], creating any missing subfolders. Only the Storage Access
+ * Framework is used, because plain file access to shared storage can be blocked on Android 11+
+ * (e.g. on GrapheneOS), which made commons' `File`-based existence checks unreliable.
+ */
+fun Context.ensureSAFDirectorySdk30(dirPath: String): DocumentFile? {
+    val firstParentPath = dirPath.getFirstParentPath(this, getFirstParentLevel(dirPath))
+    var document = DocumentFile.fromTreeUri(this, createFirstParentTreeUri(dirPath)) ?: return null
+    dirPath.removePrefix(firstParentPath)
+        .split('/')
+        .filter { it.isNotEmpty() }
+        .forEach { name ->
+            document = document.findFile(name)?.takeIf { it.isDirectory }
+                ?: document.createDirectory(name)
+                ?: return null
+        }
+    return document
+}
+
 // Based on common's `Context.createSAFFileSdk30` extension
 fun Context.createDocumentFile(path: String): Uri? {
     return try {
-        val treeUri = createFirstParentTreeUri(path)
-        val parentPath = path.getParentPath()
-        if (!getDoesFilePathExistSdk30(parentPath)) {
-            createSAFDirectorySdk30(parentPath)
-        }
-
-        val documentId = getSAFDocumentId(parentPath)
-        val parentUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, documentId)
+        val parent = ensureSAFDirectorySdk30(path.getParentPath()) ?: return null
         DocumentsContract.createDocument(
             contentResolver,
-            parentUri,
+            parent.uri,
             path.getMimeType(),
             path.getFilenameFromPath()
         )
-    } catch (@Suppress("SwallowedException") e: IllegalStateException) {
+    } catch (@Suppress("SwallowedException", "TooGenericExceptionCaught") e: RuntimeException) {
         null
     }
 }
