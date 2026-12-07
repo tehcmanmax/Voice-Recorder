@@ -93,6 +93,12 @@ class Config(context: Context) : BaseConfig(context) {
             putBoolean(RESUME_AFTER_PROFILE_SWITCH, resumeAfterProfileSwitch)
         }
 
+    var showSavedNotification: Boolean
+        get() = prefs.getBoolean(SHOW_SAVED_NOTIFICATION, true)
+        set(showSavedNotification) = prefs.edit {
+            putBoolean(SHOW_SAVED_NOTIFICATION, showSavedNotification)
+        }
+
     var keepScreenOn: Boolean
         get() = prefs.getBoolean(KEEP_SCREEN_ON, true)
         set(keepScreenOn) = prefs.edit().putBoolean(KEEP_SCREEN_ON, keepScreenOn).apply()

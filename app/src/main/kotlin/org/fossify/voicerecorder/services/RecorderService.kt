@@ -39,10 +39,12 @@ import org.fossify.voicerecorder.helpers.CANCEL_RECORDING
 import org.fossify.voicerecorder.helpers.EXTENSION_MP3
 import org.fossify.voicerecorder.helpers.GET_RECORDER_INFO
 import org.fossify.voicerecorder.helpers.RECORDER_RUNNING_NOTIF_ID
+import org.fossify.voicerecorder.helpers.RECORDER_SAVED_NOTIF_ID
 import org.fossify.voicerecorder.helpers.RECORDING_PAUSED
 import org.fossify.voicerecorder.helpers.RECORDING_RUNNING
 import org.fossify.voicerecorder.helpers.RECORDING_STOPPED
 import org.fossify.voicerecorder.helpers.STOP_AMPLITUDE_UPDATE
+import org.fossify.voicerecorder.helpers.T3CodeShareHelper
 import org.fossify.voicerecorder.helpers.TOGGLE_PAUSE
 import org.fossify.voicerecorder.models.Events
 import org.fossify.voicerecorder.recorder.MediaRecorderWrapper
@@ -185,16 +187,17 @@ class RecorderService : Service() {
             startAmplitudeUpdates()
         } catch (e: Exception) {
             showErrorToast(e)
-            stopRecording()
+            stopRecording(notifySaved = false)
         }
     }
 
-    private fun stopRecording() {
+    private fun stopRecording(notifySaved: Boolean = true) {
         durationTimer.cancel()
         amplitudeTimer.cancel()
         status = RECORDING_STOPPED
 
         recorder?.apply {
+            var recordingFailed = false
             try {
                 stop()
                 release()
@@ -204,16 +207,20 @@ class RecorderService : Service() {
                     "SwallowedException"
                 ) e: RuntimeException
             ) {
+                recordingFailed = true
                 toast(R.string.recording_too_short)
             } catch (e: Exception) {
+                recordingFailed = true
                 showErrorToast(e)
                 e.printStackTrace()
             }
 
             val savedPath = recordingPath
             val savedUri = resultUri
+            val shouldNotify = notifySaved && !recordingFailed && config.showSavedNotification
+            val appContext = applicationContext
             ensureBackgroundThread {
-                scanRecording(savedPath, savedUri)
+                scanRecording(appContext, savedPath, savedUri, shouldNotify)
                 EventBus.getDefault().post(Events.RecordingCompleted())
             }
         }
@@ -231,7 +238,7 @@ class RecorderService : Service() {
             return
         }
 
-        stopRecording()
+        stopRecording(notifySaved = false)
         resumeWhenProfileReturns = true
         status = RECORDING_PAUSED
         broadcastStatus()
@@ -328,24 +335,73 @@ class RecorderService : Service() {
         }
     }
 
-    private fun scanRecording(path: String, savedUri: Uri?) {
+    private fun scanRecording(
+        appContext: Context,
+        path: String,
+        savedUri: Uri?,
+        shouldNotify: Boolean
+    ) {
         MediaScannerConnection.scanFile(
-            this,
+            appContext,
             arrayOf(path),
             arrayOf(path.getMimeType())
         ) { _, uri ->
             if (uri == null) {
-                toast(org.fossify.commons.R.string.unknown_error_occurred)
+                appContext.toast(org.fossify.commons.R.string.unknown_error_occurred)
                 return@scanFile
             }
 
-            recordingSavedSuccessfully(savedUri ?: uri)
+            val finalUri = savedUri ?: uri
+            recordingSavedSuccessfully(appContext, finalUri, path, shouldNotify)
         }
     }
 
-    private fun recordingSavedSuccessfully(savedUri: Uri) {
-        toast(R.string.recording_saved_successfully)
+    private fun recordingSavedSuccessfully(
+        appContext: Context,
+        savedUri: Uri,
+        path: String,
+        shouldNotify: Boolean
+    ) {
+        appContext.toast(R.string.recording_saved_successfully)
         EventBus.getDefault().post(Events.RecordingSaved(savedUri))
+        if (shouldNotify) {
+            showSavedNotification(appContext, savedUri, path)
+        }
+    }
+
+    private fun showSavedNotification(appContext: Context, savedUri: Uri, path: String) {
+        val channelId = "saved_recorder"
+        val channelName = appContext.getString(R.string.t3_code_saved_channel)
+        val notificationManager =
+            appContext.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+
+        NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_LOW).apply {
+            setSound(null, null)
+            notificationManager.createNotificationChannel(this)
+        }
+
+        val sendPendingIntent = T3CodeShareHelper.buildNotificationPendingIntent(
+            context = appContext,
+            uri = savedUri,
+            path = path,
+            requestCode = RECORDER_SAVED_NOTIF_ID
+        )
+
+        val notification = NotificationCompat.Builder(appContext, channelId)
+            .setContentTitle(appContext.getString(R.string.recording_saved))
+            .setContentText(path.getFilenameFromPath())
+            .setSmallIcon(R.drawable.ic_graphic_eq_vector)
+            .setContentIntent(getOpenAppIntent(appContext))
+            .setAutoCancel(true)
+            .setSound(null)
+            .addAction(
+                R.drawable.ic_send_to_t3_vector,
+                appContext.getString(R.string.send_to_t3_code),
+                sendPendingIntent
+            )
+            .build()
+
+        notificationManager.notify(RECORDER_SAVED_NOTIF_ID, notification)
     }
 
     private fun getDurationUpdateTask() = object : TimerTask() {
@@ -406,10 +462,10 @@ class RecorderService : Service() {
         return builder.build()
     }
 
-    private fun getOpenAppIntent(): PendingIntent {
-        val intent = getLaunchIntent() ?: Intent(this, SplashActivity::class.java)
+    private fun getOpenAppIntent(context: Context = this): PendingIntent {
+        val intent = context.getLaunchIntent() ?: Intent(context, SplashActivity::class.java)
         return PendingIntent.getActivity(
-            this,
+            context,
             RECORDER_RUNNING_NOTIF_ID,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE

@@ -75,6 +75,7 @@ class SettingsActivity : SimpleActivity() {
         setupMicrophoneMode()
         setupRecordAfterLaunch()
         setupResumeAfterProfileSwitch()
+        setupShowSavedNotification()
         setupKeepScreenOn()
         setupUseRecycleBin()
         setupEmptyRecycleBin()
@@ -282,6 +283,14 @@ class SettingsActivity : SimpleActivity() {
         binding.settingsResumeAfterProfileSwitchHolder.setOnClickListener {
             binding.settingsResumeAfterProfileSwitch.toggle()
             config.resumeAfterProfileSwitch = binding.settingsResumeAfterProfileSwitch.isChecked
+        }
+    }
+
+    private fun setupShowSavedNotification() {
+        binding.settingsShowSavedNotification.isChecked = config.showSavedNotification
+        binding.settingsShowSavedNotificationHolder.setOnClickListener {
+            binding.settingsShowSavedNotification.toggle()
+            config.showSavedNotification = binding.settingsShowSavedNotification.isChecked
         }
     }
 

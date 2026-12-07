@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Added one-tap "Send to T3 Code" share button on recordings, multi-select action bar (up to 8 recordings), and post-recording notification action (with a Settings toggle)
 - Added option to resume recording automatically after switching back to a user profile
 
 ## [1.7.5] - 2026-11-18

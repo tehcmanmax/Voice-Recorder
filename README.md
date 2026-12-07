@@ -1,6 +1,8 @@
 # Fossify Voice Recorder (Personal Fork)
 
-> **Side-by-side personal fork** of [FossifyOrg/Voice-Recorder](https://github.com/FossifyOrg/Voice-Recorder) adding an opt-in **Resume recording automatically after switching back to this profile** toggle (under **Settings → Recording**, disabled by default) for multi-user Android / GrapheneOS setups.
+> **Side-by-side personal fork** of [FossifyOrg/Voice-Recorder](https://github.com/FossifyOrg/Voice-Recorder) with:
+> - Opt-in **Resume recording automatically after switching back to this profile** toggle (under **Settings → Recording**, disabled by default) for multi-user Android / GrapheneOS setups.
+> - One-tap **Send to T3 Code** import (`com.t3tools.t3code` / `.preview` / `.dev`) from every Player row, multi-select action bar (up to 8 recordings), and a quiet post-recording notification (toggleable in **Settings → Recording**), with automatic fallback to the system share sheet if T3 Code isn't installed in the current profile.
 >
 > - **Package ID:** `org.fossify.voicerecorder.fork` (coexists alongside official `org.fossify.voicerecorder` with no package or provider conflicts)
 > - **Launcher name:** `Voice Recorder (Fork)`

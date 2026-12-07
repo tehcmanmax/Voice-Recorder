@@ -5,6 +5,7 @@ package org.fossify.voicerecorder.helpers
 const val REPOSITORY_NAME = "Voice-Recorder"
 
 const val RECORDER_RUNNING_NOTIF_ID = 10000
+const val RECORDER_SAVED_NOTIF_ID = 10001
 
 private const val PATH = "com.fossify.voicerecorder.action."
 const val GET_RECORDER_INFO = PATH + "GET_RECORDER_INFO"
@@ -104,6 +105,7 @@ const val KEEP_SCREEN_ON = "keep_screen_on"
 const val WAS_MIC_MODE_WARNING_SHOWN = "was_mic_mode_warning_shown"
 const val FILENAME_PATTERN = "filename_pattern"
 const val RESUME_AFTER_PROFILE_SWITCH = "resume_after_profile_switch"
+const val SHOW_SAVED_NOTIFICATION = "show_saved_notification"
 
 const val DEFAULT_RECORDINGS_FOLDER = "Recordings"
 const val DEFAULT_FILENAME_PATTERN = "%Y%M%D_%h%m%s"

@@ -21,6 +21,12 @@
         android:name="android.permission.USE_FINGERPRINT"
         tools:node="remove" />
 
+    <queries>
+        <package android:name="com.t3tools.t3code" />
+        <package android:name="com.t3tools.t3code.preview" />
+        <package android:name="com.t3tools.t3code.dev" />
+    </queries>
+
     <application
         android:name="org.fossify.commons.FossifyApp"
         android:allowBackup="true"

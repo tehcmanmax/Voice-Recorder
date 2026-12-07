@@ -84,7 +84,7 @@ jobs:
           TAG="${{ steps.meta.outputs.tag }}"
           NOTES_FILE="${RUNNER_TEMP}/release-notes.md"
           cat > "$NOTES_FILE" <<EOF
-          Personal side-by-side fork of [Fossify Voice Recorder](https://github.com/FossifyOrg/Voice-Recorder) with opt-in automatic save & resume across multi-user profile switches (e.g. GrapheneOS).
+          Personal side-by-side fork of [Fossify Voice Recorder](https://github.com/FossifyOrg/Voice-Recorder) with opt-in automatic save & resume across multi-user profile switches (e.g. GrapheneOS) and one-tap **Send to T3 Code** sharing (Player list row button, multi-select batch send up to 8 recordings, and optional post-recording notification action).
 
           - **Package ID:** \`org.fossify.voicerecorder.fork\` (installs alongside official \`org.fossify.voicerecorder\` with no package conflicts)
           - **App label:** \`Voice Recorder (Fork)\`

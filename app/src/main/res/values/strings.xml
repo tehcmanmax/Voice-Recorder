@@ -4,7 +4,12 @@
     <string name="confirm_recording_folder">You must confirm the folder where you want to save your recordings. Please press "OK" to continue.</string>
     <string name="move_recordings">Move recordings</string>
     <string name="move_recordings_to_new_folder_desc">You have existing recordings. Do you want to move them to your new folder?</string>
+    <string name="recording_saved">Recording saved</string>
     <string name="recording_saved_successfully">Recording saved successfully</string>
+    <string name="send_to_t3_code">Send to T3 Code</string>
+    <string name="t3_code_not_installed_fallback">T3 Code is not installed in this profile; opening share sheet</string>
+    <string name="t3_code_max_attachments">T3 Code accepts up to %d recordings at once</string>
+    <string name="t3_code_saved_channel">Saved recordings</string>
     <string name="recording_too_short">Recording was too short to record!</string>
     <string name="recording">Recording</string>
     <string name="no_recordings_found">No recordings created by this app\nhave been found</string>
@@ -31,6 +36,7 @@
     <string name="bitrate">Bitrate</string>
     <string name="record_after_launch">Start recording automatically after launching the app</string>
     <string name="resume_after_profile_switch">Resume recording automatically after switching back to this profile</string>
+    <string name="show_saved_notification">Show notification with \"Send to T3 Code\" after saving</string>
     <string name="keep_screen_on">Keep the screen on during recording</string>
     <string name="sample_rate">Sample rate</string>
     <!-- Settings Microphone mode selection -->

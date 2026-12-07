@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
+import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.formatDate
 import org.fossify.commons.extensions.formatSize
 import org.fossify.commons.extensions.getFormattedDuration
@@ -24,6 +25,7 @@ import org.fossify.voicerecorder.dialogs.RenameRecordingDialog
 import org.fossify.voicerecorder.extensions.config
 import org.fossify.voicerecorder.extensions.deleteRecordings
 import org.fossify.voicerecorder.extensions.trashRecordings
+import org.fossify.voicerecorder.helpers.T3CodeShareHelper
 import org.fossify.voicerecorder.interfaces.RefreshRecordingsListener
 import org.fossify.voicerecorder.models.Events
 import org.fossify.voicerecorder.models.Recording
@@ -61,6 +63,7 @@ class RecordingsAdapter(
 
         when (id) {
             R.id.cab_rename -> renameRecording()
+            R.id.cab_send_to_t3_code -> sendRecordingsToT3Code()
             R.id.cab_share -> shareRecordings()
             R.id.cab_delete -> askConfirmDelete()
             R.id.cab_select_all -> selectAll()
@@ -133,6 +136,14 @@ class RecordingsAdapter(
             applicationId = BuildConfig.APPLICATION_ID,
             forceMimeType = "audio/*"
         )
+    }
+
+    private fun sendRecordingsToT3Code() {
+        val paths = getSelectedItems().map { it.path }
+        T3CodeShareHelper.sharePaths(activity, paths)
+        if (paths.size <= T3CodeShareHelper.MAX_ATTACHMENTS) {
+            finishActMode()
+        }
     }
 
     private fun shareRecordings() {
@@ -265,6 +276,14 @@ class RecordingsAdapter(
             recordingDate.text = recording.timestamp.formatDate(root.context)
             recordingDuration.text = recording.duration.getFormattedDuration()
             recordingSize.text = recording.size.formatSize()
+            recordingSendT3.applyColorFilter(textColor)
+            recordingSendT3.setOnClickListener {
+                if (actModeCallback.isSelectable) {
+                    view.performClick()
+                } else {
+                    T3CodeShareHelper.sharePaths(activity, listOf(recording.path))
+                }
+            }
         }
     }
 

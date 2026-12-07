@@ -9,6 +9,11 @@
         android:showAsAction="always"
         android:title="@string/rename" />
     <item
+        android:id="@+id/cab_send_to_t3_code"
+        android:icon="@drawable/ic_send_to_t3_vector"
+        android:showAsAction="always"
+        android:title="@string/send_to_t3_code" />
+    <item
         android:id="@+id/cab_share"
         android:icon="@drawable/ic_share_vector"
         android:showAsAction="always"
